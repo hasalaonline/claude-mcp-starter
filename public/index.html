@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign up</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f5f7; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    form { background: #fff; padding: 32px; border-radius: 12px; width: 320px; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 20px; font-size: 22px; }
+    label { display: block; font-size: 14px; margin-bottom: 14px; }
+    input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; border: 1px solid #ccd; border-radius: 6px; }
+    button { width: 100%; padding: 11px; border: 0; border-radius: 6px; background: #4f46e5; color: #fff; font-size: 15px; cursor: pointer; }
+    .error { color: #c0262d; font-size: 14px; margin-top: 12px; display: none; }
+    .success { color: #15803d; font-size: 14px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <form id="signup" novalidate>
+    <h1>Create your account</h1>
+    <label>Name <input name="name" autocomplete="name"></label>
+    <label>Email <input name="email" type="email" autocomplete="email"></label>
+    <button type="submit">Sign up</button>
+    <p class="error" id="error" role="alert"></p>
+    <p class="success" id="success"></p>
+  </form>
+
+  <script>
+    const form = document.getElementById("signup");
+    const error = document.getElementById("error");
+    const success = document.getElementById("success");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      error.textContent = "";
+      success.textContent = "";
+
+      const data = Object.fromEntries(new FormData(form));
+      const res = await fetch("/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const body = await res.json();
+
+      if (!res.ok) {
+        error.textContent = body.error;
+        return;
+      }
+      success.textContent = "Welcome aboard! Check your inbox.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

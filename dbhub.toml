@@ -1,0 +1,16 @@
+# DBHub config for the demo database.
+# Relative sqlite paths resolve against this file's folder.
+
+[[sources]]
+id = "app"
+dsn = "sqlite:///./data/app.db"
+
+[[tools]]
+name = "execute_sql"
+source = "app"
+readonly = true   # a guardrail: also connect with a read-only DB user in real projects
+max_rows = 200
+
+[[tools]]
+name = "search_objects"
+source = "app"

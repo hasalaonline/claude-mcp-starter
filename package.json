@@ -1,0 +1,12 @@
+{
+  "name": "claude-mcp-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Five MCP servers for Claude Code, shared in one .mcp.json, plus a tiny app to try them on",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "db:seed": "node --no-warnings db/seed.js",
+    "start": "node --no-warnings server.js"
+  }
+}
