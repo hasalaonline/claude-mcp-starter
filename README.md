@@ -11,7 +11,10 @@ Companion repo for the article **5 MCP Servers Every Claude Code Project Needs**
 | 4 | `sentry` | Production errors and their context | HTTP | OAuth via `/mcp` |
 | 5 | `db` (DBHub) | Schema and read-only SQL on `data/app.db` | stdio | none |
 
-There's also a tiny signup app with a SQLite database and one bug, so every server has something to look at.
+There's also a tiny signup app with a SQLite database and two bugs, so every server has something to look at:
+
+- The signup form never shows its error message ([issue #1](https://github.com/hasalaonline/claude-mcp-starter/issues/1)).
+- `GET /api/users/4/plan` crashes with a `TypeError`, because user 4 has no active subscription. With `SENTRY_DSN` set, the error goes to your Sentry project.
 
 ## Try it
 
@@ -21,7 +24,9 @@ Needs Node 22.5+ and Claude Code.
 git clone https://github.com/hasalaonline/claude-mcp-starter
 cd claude-mcp-starter
 npm run db:seed                  # creates data/app.db
+export SENTRY_DSN=...            # optional: your Sentry project's DSN
 npm start                        # http://localhost:3000/signup (leave it running)
+curl localhost:3000/api/users/4/plan   # triggers the Sentry error
 ```
 
 In a second terminal:
@@ -31,13 +36,14 @@ export GITHUB_PAT=$(gh auth token)   # or a personal access token with repo scop
 claude                               # trust the folder, then enable the 5 servers
 ```
 
-Inside Claude Code, run `/mcp`. Pick `sentry` and sign in if you use Sentry. Then try:
+Inside Claude Code, run `/mcp`. Pick `sentry` and choose **Authenticate** if you use Sentry. (If you've already connected Sentry in claude.ai, Claude Code can use that connector too.) Then try:
 
 ```text
 Read issue #1 in hasalaonline/claude-mcp-starter and find the code it's about.
 Open localhost:3000/signup, submit the form with the email "not-an-email" and tell me what the user sees.
 Which users have an active pro or team subscription?
 How do I assert an element is visible in the current Playwright Test API? use context7
+What are the top unresolved errors in my Sentry project? Find where the worst one is thrown and suggest a fix.
 ```
 
 ## How the config stays safe to commit
